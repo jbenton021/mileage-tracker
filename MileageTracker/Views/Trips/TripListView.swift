@@ -62,6 +62,14 @@ struct TripListView: View {
             .refreshable {
                 tripStore.fetchTrips()
             }
+            .navigationTitle("My Trips")
+                        .toolbar {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                NavigationLink(destination: ReportsView()) {
+                                    Image(systemName: "chart.bar")
+                                }
+                            }
+                        }
         }
     }
 }

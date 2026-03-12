@@ -72,4 +72,17 @@ class TripStore: ObservableObject {
                     }
 
     }
+    
+    func totalMiles(for year: Int) -> Double {
+        trips
+            .filter { trip in Calendar.current.component(.year, from: trip.startDate) == year }
+            .reduce(0.0) { total, trip in
+                        total + trip.distanceMiles
+                    }
+    }
+    
+    func taxDeduction(for year: Int, ratePerMile: Double = 0.67) -> Double {
+            businessMiles(for: year) * ratePerMile
+    }
+
 }
